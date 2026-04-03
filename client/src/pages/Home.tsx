@@ -61,7 +61,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border/50 bg-secondary/20 py-8 mt-auto">
         <div className="container mx-auto text-center text-sm text-muted-foreground">
-          <p>© 2026 AI Tool Matchmaker. Built for mission-driven professionals.</p>
+          <p className="mb-2">© 2026 AI Tool Matchmaker. Built for mission-driven professionals.</p>
+          <p className="font-medium text-foreground/80">Made by Structures 110 & Dr. Lutheria Peters (Dr. Lu)</p>
           <div className="flex justify-center gap-4 mt-4">
             <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
