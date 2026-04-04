@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -49,6 +51,8 @@ export default function Quiz() {
   const [email, setEmail] = useState("");
   const [results, setResults] = useState<{ bestMatch: Tool; alternates: Tool[] } | null>(null);
 
+  const subscribeMutation = trpc.email.subscribe.useMutation();
+
   // Helper to track events using Umami (if available) or console.log
   const trackEvent = (eventName: string, eventData: Record<string, any>) => {
     if (typeof window !== "undefined" && (window as any).umami) {
@@ -58,7 +62,7 @@ export default function Quiz() {
     }
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (step === "goal" && goal) {
       trackEvent("Goal Selected", { goal });
       setStep("persona");
@@ -74,8 +78,16 @@ export default function Quiz() {
     else if (step === "email") {
       if (email) {
         trackEvent("Email Captured", { email_provided: true });
-        // In a real app, you would send this email to a backend or CRM (e.g., Lutheria.n.peters@gmail.com's list)
-        console.log(`Sending email ${email} to Lutheria.n.peters@gmail.com's list`);
+        try {
+          await subscribeMutation.mutateAsync({
+            email,
+            goal: goal ?? undefined,
+            persona: persona ?? undefined,
+          });
+          toast.success("You're on the list! Check your inbox for Dr. Lu's tips.");
+        } catch (err) {
+          console.error("Failed to save email:", err);
+        }
       } else {
         trackEvent("Email Skipped", { email_provided: false });
       }

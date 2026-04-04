@@ -55,7 +55,7 @@ export const TOOLS: Tool[] = [
     id: "chatgpt",
     name: "ChatGPT (Plus/Pro)",
     description: "The versatile all-rounder. Excellent for drafting, brainstorming, and general problem-solving.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
+    logoUrl: "https://www.google.com/s2/favicons?domain=openai.com&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You need a flexible assistant for writing, coding, or general brainstorming.",
@@ -102,7 +102,7 @@ export const TOOLS: Tool[] = [
     id: "claude",
     name: "Claude 3.5",
     description: "The writer's choice. Exceptional at handling massive documents, nuanced writing, and maintaining a natural tone.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Anthropic_logo.svg/512px-Anthropic_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You need to analyze 100-page reports, write empathetic copy, or require strict data privacy.",
@@ -149,7 +149,7 @@ export const TOOLS: Tool[] = [
     id: "perplexity",
     name: "Perplexity AI",
     description: "The ultimate research engine. It searches the web and provides cited, accurate answers.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Perplexity_AI_logo.svg/512px-Perplexity_AI_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128",
     privacyBadge: "Basic",
     vibeCheck: {
       useWhen: "You need to research a new topic, find statistics, or verify facts with citations.",
@@ -196,7 +196,7 @@ export const TOOLS: Tool[] = [
     id: "copilot",
     name: "Microsoft Copilot",
     description: "The enterprise standard. Integrates directly into Word, Excel, and PowerPoint with enterprise-grade security.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Microsoft_Copilot_Icon.svg/512px-Microsoft_Copilot_Icon.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=copilot.microsoft.com&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You already use Microsoft 365 and need AI that respects your organization's strict data governance.",
@@ -243,7 +243,7 @@ export const TOOLS: Tool[] = [
     id: "gemini",
     name: "Google Gemini",
     description: "Google's powerhouse. Deeply integrated with Google Workspace (Docs, Drive, Gmail).",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Google_Gemini_logo.svg/512px-Google_Gemini_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "Your team lives in Google Docs/Drive and you need AI to summarize emails or draft docs quickly.",
@@ -290,7 +290,7 @@ export const TOOLS: Tool[] = [
     id: "notebooklm",
     name: "NotebookLM",
     description: "Your personalized AI research assistant. It only knows what you upload, making it incredibly accurate for your specific documents.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/512px-Google_%22G%22_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=notebooklm.google.com&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You have a folder full of PDFs, transcripts, or notes and need to synthesize them without hallucinations.",
@@ -337,7 +337,7 @@ export const TOOLS: Tool[] = [
     id: "gamma",
     name: "Gamma",
     description: "The fastest way to create beautiful presentations, documents, and webpages using AI.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Letter_g.svg/512px-Letter_g.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=gamma.app&sz=128",
     privacyBadge: "Basic",
     vibeCheck: {
       useWhen: "You need a stunning slide deck or one-pager in 5 minutes and don't want to mess with formatting.",
@@ -384,7 +384,7 @@ export const TOOLS: Tool[] = [
     id: "canva",
     name: "Canva Magic Studio",
     description: "AI-powered design for non-designers. Generate images, remove backgrounds, and write copy directly in your designs.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Canva_icon_2021.svg/512px-Canva_icon_2021.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=canva.com&sz=128",
     privacyBadge: "Basic",
     vibeCheck: {
       useWhen: "You need social media graphics, flyers, or visual content and want AI to do the heavy lifting.",
@@ -431,7 +431,7 @@ export const TOOLS: Tool[] = [
     id: "zapier",
     name: "Zapier Central / AI",
     description: "The glue of the internet. Automate workflows between thousands of apps using plain English.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Zapier_logo.svg/512px-Zapier_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=zapier.com&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You want to stop doing repetitive tasks (like copying data from emails to spreadsheets).",
@@ -478,7 +478,7 @@ export const TOOLS: Tool[] = [
     id: "manus",
     name: "Manus",
     description: "An autonomous AI agent that doesn't just chat, but executes complex, multi-step tasks across the web and applications.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/M_letter.svg/512px-M_letter.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=manus.im&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You have a complex, multi-step project (like 'research these 5 competitors and build a spreadsheet') and want to delegate the execution.",
@@ -525,7 +525,7 @@ export const TOOLS: Tool[] = [
     id: "notion-ai",
     name: "Notion AI",
     description: "Your connected workspace assistant. Writes, edits, and summarizes directly where your team's knowledge lives.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Notion-logo.svg/512px-Notion-logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=notion.so&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You already use Notion for project management and want AI to summarize meeting notes or draft docs in place.",
@@ -572,7 +572,7 @@ export const TOOLS: Tool[] = [
     id: "midjourney",
     name: "Midjourney",
     description: "The industry leader for breathtaking, hyper-realistic AI image generation.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Midjourney_Emblem.png/512px-Midjourney_Emblem.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=midjourney.com&sz=128",
     privacyBadge: "Basic",
     vibeCheck: {
       useWhen: "You need stunning, artistic, or photorealistic images for marketing, mood boards, or presentations.",
@@ -666,7 +666,7 @@ export const TOOLS: Tool[] = [
     id: "synthesia",
     name: "Synthesia",
     description: "Create professional video presentations with AI avatars and voiceovers from just text.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Synthesia_logo.svg/512px-Synthesia_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=synthesia.io&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You need to create training videos, onboarding materials, or marketing videos without a camera or studio.",
@@ -713,7 +713,7 @@ export const TOOLS: Tool[] = [
     id: "descript",
     name: "Descript",
     description: "Edit audio and video as easily as editing a text document. Features AI voice cloning and studio sound.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Descript_logo.svg/512px-Descript_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=descript.com&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You are producing podcasts, webinars, or social media clips and want to edit out 'ums' and 'uhs' instantly.",
@@ -760,7 +760,7 @@ export const TOOLS: Tool[] = [
     id: "grammarlygo",
     name: "GrammarlyGO",
     description: "Your on-demand communication assistant. It lives where you type, offering context-aware writing and editing.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Grammarly_logo.svg/512px-Grammarly_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=grammarly.com&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You want to improve your daily emails, Slack messages, and documents without switching tabs.",
@@ -807,7 +807,7 @@ export const TOOLS: Tool[] = [
     id: "fireflies",
     name: "Fireflies.ai",
     description: "Your AI meeting assistant. Automatically records, transcribes, and analyzes your Zoom, Meet, and Teams calls.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Fireflies.ai_Logo.png/512px-Fireflies.ai_Logo.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=fireflies.ai&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You spend hours in meetings and need automated notes, action items, and CRM logging.",
@@ -854,7 +854,7 @@ export const TOOLS: Tool[] = [
     id: "airtable-ai",
     name: "Airtable AI",
     description: "Bring AI directly into your databases. Categorize, translate, and generate content across thousands of records instantly.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Airtable_Logo.svg/512px-Airtable_Logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=airtable.com&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You manage large amounts of structured data (inventories, content calendars, CRMs) and want to automate data entry or tagging.",
@@ -901,7 +901,7 @@ export const TOOLS: Tool[] = [
     id: "miro-ai",
     name: "Miro AI",
     description: "The visual workspace co-pilot. Generates mind maps, clusters sticky notes, and expands ideas on an infinite canvas.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Miro_logo.svg/512px-Miro_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=miro.com&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You are running a brainstorming workshop, mapping out a user journey, or need to visually organize chaotic ideas.",
@@ -948,7 +948,7 @@ export const TOOLS: Tool[] = [
     id: "otter",
     name: "Otter.ai",
     description: "Real-time transcription and meeting notes. Great for capturing lectures, interviews, and fast-paced conversations.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Otter.ai_logo.svg/512px-Otter.ai_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=otter.ai&sz=128",
     privacyBadge: "High",
     vibeCheck: {
       useWhen: "You need a live transcript of an in-person lecture, interview, or meeting to review later.",

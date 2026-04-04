@@ -16,3 +16,11 @@
 - [ ] Add email capture step before results (Lutheria.n.peters@gmail.com)
 - [ ] Add analytics tracking for quiz selections
 - [ ] Fix Tool Library link in Home.tsx
+- [ ] Diagnose and fix the blank screen issue in the development server
+- [ ] Upgrade project to web-db-user
+- [ ] Create database schema for emails
+- [ ] Create backend API endpoint to save emails
+- [ ] Update frontend to call the API endpoint
+- [ ] Fix Tool Library scroll link (broken again)
+- [ ] Fix broken tool logos (all 20 tools)
+- [ ] Make site logo a hyperlink back to homepage
