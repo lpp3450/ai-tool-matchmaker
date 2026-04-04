@@ -3,3 +3,13 @@
 - [ ] Fix broken header links (How it Works, Tool Library, For Enterprise)
 - [ ] Expand Persona options to be more inclusive (e.g., Employee, Student, Individual)
 - [ ] Fix broken logo image URLs for the tools
+- [ ] Add Notion AI
+- [ ] Add Midjourney
+- [ ] Add Jasper
+- [ ] Add Synthesia
+- [ ] Add Descript
+- [ ] Add GrammarlyGO
+- [ ] Add Fireflies.ai
+- [ ] Add Airtable AI
+- [ ] Add Miro AI
+- [ ] Add Otter.ai
