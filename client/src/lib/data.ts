@@ -14,7 +14,9 @@ export type Persona =
   | "Educator" 
   | "Consultant" 
   | "Founder" 
-  | "Small Business Owner";
+  | "Small Business Owner"
+  | "Employee / Professional"
+  | "Student / Individual";
 
 export type Priority = 
   | "Data Privacy" 
@@ -41,6 +43,7 @@ export interface Tool {
   };
   tags: string[];
   url: string;
+  learnMoreUrl: string;
   // Scoring weights
   goals: Record<Goal, number>;
   personas: Record<Persona, number>;
@@ -65,6 +68,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Writing", "Versatile", "Brainstorming"],
     url: "https://chatgpt.com",
+    learnMoreUrl: "https://openai.com/chatgpt",
     goals: {
       "Write/Edit": 10,
       "Research": 7,
@@ -81,7 +85,9 @@ export const TOOLS: Tool[] = [
       "Educator": 9,
       "Consultant": 9,
       "Founder": 10,
-      "Small Business Owner": 10
+      "Small Business Owner": 10,
+      "Employee / Professional": 9,
+      "Student / Individual": 10
     },
     priorities: {
       "Data Privacy": 6,
@@ -109,6 +115,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Writing", "Analysis", "Secure"],
     url: "https://claude.ai",
+    learnMoreUrl: "https://www.anthropic.com/claude",
     goals: {
       "Write/Edit": 10,
       "Research": 6,
@@ -125,7 +132,9 @@ export const TOOLS: Tool[] = [
       "Educator": 9,
       "Consultant": 10,
       "Founder": 8,
-      "Small Business Owner": 7
+      "Small Business Owner": 7,
+      "Employee / Professional": 9,
+      "Student / Individual": 8
     },
     priorities: {
       "Data Privacy": 10,
@@ -153,6 +162,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Research", "Citations", "Search"],
     url: "https://perplexity.ai",
+    learnMoreUrl: "https://www.perplexity.ai/about",
     goals: {
       "Write/Edit": 4,
       "Research": 10,
@@ -169,7 +179,9 @@ export const TOOLS: Tool[] = [
       "Educator": 10,
       "Consultant": 10,
       "Founder": 9,
-      "Small Business Owner": 7
+      "Small Business Owner": 7,
+      "Employee / Professional": 9,
+      "Student / Individual": 10
     },
     priorities: {
       "Data Privacy": 5,
@@ -197,6 +209,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Enterprise", "Office 365", "Secure"],
     url: "https://copilot.microsoft.com",
+    learnMoreUrl: "https://www.microsoft.com/en-us/microsoft-copilot",
     goals: {
       "Write/Edit": 8,
       "Research": 7,
@@ -213,7 +226,9 @@ export const TOOLS: Tool[] = [
       "Educator": 8,
       "Consultant": 8,
       "Founder": 6,
-      "Small Business Owner": 6
+      "Small Business Owner": 6,
+      "Employee / Professional": 10,
+      "Student / Individual": 6
     },
     priorities: {
       "Data Privacy": 10,
@@ -241,6 +256,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Google Workspace", "Integration", "Fast"],
     url: "https://gemini.google.com",
+    learnMoreUrl: "https://gemini.google.com/advanced",
     goals: {
       "Write/Edit": 8,
       "Research": 8,
@@ -257,7 +273,9 @@ export const TOOLS: Tool[] = [
       "Educator": 10,
       "Consultant": 7,
       "Founder": 9,
-      "Small Business Owner": 9
+      "Small Business Owner": 9,
+      "Employee / Professional": 8,
+      "Student / Individual": 9
     },
     priorities: {
       "Data Privacy": 7,
@@ -285,6 +303,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Synthesis", "No Hallucinations", "Study"],
     url: "https://notebooklm.google.com",
+    learnMoreUrl: "https://notebooklm.google.com/about",
     goals: {
       "Write/Edit": 5,
       "Research": 9,
@@ -301,7 +320,9 @@ export const TOOLS: Tool[] = [
       "Educator": 10,
       "Consultant": 9,
       "Founder": 7,
-      "Small Business Owner": 5
+      "Small Business Owner": 5,
+      "Employee / Professional": 8,
+      "Student / Individual": 10
     },
     priorities: {
       "Data Privacy": 9,
@@ -329,6 +350,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Presentations", "Design", "Fast"],
     url: "https://gamma.app",
+    learnMoreUrl: "https://gamma.app/about",
     goals: {
       "Write/Edit": 4,
       "Research": 2,
@@ -345,7 +367,9 @@ export const TOOLS: Tool[] = [
       "Educator": 8,
       "Consultant": 10,
       "Founder": 10,
-      "Small Business Owner": 9
+      "Small Business Owner": 9,
+      "Employee / Professional": 8,
+      "Student / Individual": 8
     },
     priorities: {
       "Data Privacy": 4,
@@ -373,6 +397,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Design", "Images", "Social Media"],
     url: "https://canva.com",
+    learnMoreUrl: "https://www.canva.com/magic/",
     goals: {
       "Write/Edit": 4,
       "Research": 1,
@@ -389,7 +414,9 @@ export const TOOLS: Tool[] = [
       "Educator": 9,
       "Consultant": 6,
       "Founder": 9,
-      "Small Business Owner": 10
+      "Small Business Owner": 10,
+      "Employee / Professional": 7,
+      "Student / Individual": 9
     },
     priorities: {
       "Data Privacy": 4,
@@ -417,6 +444,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Automation", "Integration", "Efficiency"],
     url: "https://zapier.com",
+    learnMoreUrl: "https://zapier.com/ai",
     goals: {
       "Write/Edit": 2,
       "Research": 2,
@@ -433,7 +461,9 @@ export const TOOLS: Tool[] = [
       "Educator": 4,
       "Consultant": 8,
       "Founder": 10,
-      "Small Business Owner": 9
+      "Small Business Owner": 9,
+      "Employee / Professional": 8,
+      "Student / Individual": 4
     },
     priorities: {
       "Data Privacy": 7,
@@ -461,6 +491,7 @@ export const TOOLS: Tool[] = [
     },
     tags: ["Autonomous", "Execution", "Multi-step"],
     url: "https://manus.im",
+    learnMoreUrl: "https://manus.im/about",
     goals: {
       "Write/Edit": 7,
       "Research": 10,
@@ -477,7 +508,9 @@ export const TOOLS: Tool[] = [
       "Educator": 6,
       "Consultant": 10,
       "Founder": 10,
-      "Small Business Owner": 9
+      "Small Business Owner": 9,
+      "Employee / Professional": 9,
+      "Student / Individual": 5
     },
     priorities: {
       "Data Privacy": 8,

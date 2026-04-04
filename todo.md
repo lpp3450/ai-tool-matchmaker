@@ -1,0 +1,5 @@
+- [ ] Update Strategy Call link to use tel:570-872-1096
+- [ ] Add "Learn More" URLs for all 10 tools
+- [ ] Fix broken header links (How it Works, Tool Library, For Enterprise)
+- [ ] Expand Persona options to be more inclusive (e.g., Employee, Student, Individual)
+- [ ] Fix broken logo image URLs for the tools

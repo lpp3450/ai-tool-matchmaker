@@ -156,11 +156,15 @@ export default function Results({ results, goal, onReset }: ResultsProps) {
               Try {tool.name.split(' ')[0]} <ExternalLink className="w-4 h-4 ml-2" />
             </a>
           </Button>
-          <Button variant="outline" className="w-full sm:w-auto border-border hover:bg-secondary/50" onClick={() => toast("Redirecting to booking calendar...")}>
-            <Calendar className="w-4 h-4 mr-2" /> Strategy Call
+          <Button variant="outline" className="w-full sm:w-auto border-border hover:bg-secondary/50" asChild>
+            <a href="tel:570-872-1096">
+              <Calendar className="w-4 h-4 mr-2" /> Strategy Call
+            </a>
           </Button>
-          <Button variant="ghost" className="w-full sm:w-auto text-muted-foreground hover:text-foreground" onClick={() => toast("Opening learning center...")}>
-            <GraduationCap className="w-4 h-4 mr-2" /> Learn More
+          <Button variant="ghost" className="w-full sm:w-auto text-muted-foreground hover:text-foreground" asChild>
+            <a href={tool.learnMoreUrl} target="_blank" rel="noopener noreferrer">
+              <GraduationCap className="w-4 h-4 mr-2" /> Learn More
+            </a>
           </Button>
         </CardFooter>
       </Card>

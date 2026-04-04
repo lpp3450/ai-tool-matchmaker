@@ -27,6 +27,8 @@ const PERSONAS: { id: Persona; icon: React.ReactNode; label: string }[] = [
   { id: "Consultant", icon: <Briefcase className="w-6 h-6" />, label: "Consultant" },
   { id: "Founder", icon: <Rocket className="w-6 h-6" />, label: "Founder" },
   { id: "Small Business Owner", icon: <Store className="w-6 h-6" />, label: "Small Business Owner" },
+  { id: "Employee / Professional", icon: <Briefcase className="w-6 h-6" />, label: "Employee / Professional" },
+  { id: "Student / Individual", icon: <GraduationCap className="w-6 h-6" />, label: "Student / Individual" },
 ];
 
 const PRIORITIES: { id: Priority; icon: React.ReactNode; label: string; desc: string }[] = [
