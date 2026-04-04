@@ -52,7 +52,7 @@ export default function Home() {
         </div>
 
         {/* Quiz Container */}
-        <div id="tool-library" className="w-full max-w-4xl mx-auto scroll-mt-24">
+        <div id="tool-library" className="w-full max-w-4xl mx-auto scroll-mt-32">
           <Quiz />
         </div>
 
