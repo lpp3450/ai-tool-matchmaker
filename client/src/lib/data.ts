@@ -619,7 +619,7 @@ export const TOOLS: Tool[] = [
     id: "jasper",
     name: "Jasper AI",
     description: "The enterprise marketing co-pilot. Built specifically for on-brand copywriting and marketing campaigns.",
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Jasper_AI_logo.svg/512px-Jasper_AI_logo.svg.png",
+    logoUrl: "https://www.google.com/s2/favicons?domain=jasper.ai&sz=128",
     privacyBadge: "Enterprise-ready",
     vibeCheck: {
       useWhen: "You need to generate high-converting blog posts, ad copy, and emails that strictly follow your brand voice.",
