@@ -13,3 +13,5 @@
 - [ ] Add Airtable AI
 - [ ] Add Miro AI
 - [ ] Add Otter.ai
+- [ ] Add email capture step before results (Lutheria.n.peters@gmail.com)
+- [ ] Add analytics tracking for quiz selections

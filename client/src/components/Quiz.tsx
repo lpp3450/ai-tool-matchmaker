@@ -4,10 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Goal, Persona, Priority, calculateMatches, Tool } from "@/lib/data";
-import { ArrowRight, ArrowLeft, CheckCircle2, Sparkles, Shield, Zap, BookOpen, Search, Palette, Presentation, Database, Briefcase, Building, GraduationCap, Users, Rocket, Store } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle2, Sparkles, Shield, Zap, BookOpen, Search, Palette, Presentation, Database, Briefcase, Building, GraduationCap, Users, Rocket, Store, Mail } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import Results from "./Results";
 
-type Step = "goal" | "persona" | "priorities" | "results";
+type Step = "goal" | "persona" | "priorities" | "email" | "results";
 
 const GOALS: { id: Goal; icon: React.ReactNode; label: string }[] = [
   { id: "Write/Edit", icon: <BookOpen className="w-6 h-6" />, label: "Write or Edit Text" },
@@ -45,12 +46,39 @@ export default function Quiz() {
   const [goal, setGoal] = useState<Goal | null>(null);
   const [persona, setPersona] = useState<Persona | null>(null);
   const [priorities, setPriorities] = useState<Priority[]>([]);
+  const [email, setEmail] = useState("");
   const [results, setResults] = useState<{ bestMatch: Tool; alternates: Tool[] } | null>(null);
 
+  // Helper to track events using Umami (if available) or console.log
+  const trackEvent = (eventName: string, eventData: Record<string, any>) => {
+    if (typeof window !== "undefined" && (window as any).umami) {
+      (window as any).umami.track(eventName, eventData);
+    } else {
+      console.log(`[Analytics] ${eventName}:`, eventData);
+    }
+  };
+
   const handleNext = () => {
-    if (step === "goal" && goal) setStep("persona");
-    else if (step === "persona" && persona) setStep("priorities");
+    if (step === "goal" && goal) {
+      trackEvent("Goal Selected", { goal });
+      setStep("persona");
+    }
+    else if (step === "persona" && persona) {
+      trackEvent("Persona Selected", { persona });
+      setStep("priorities");
+    }
     else if (step === "priorities" && priorities.length > 0) {
+      trackEvent("Priorities Selected", { priorities: priorities.join(", ") });
+      setStep("email");
+    }
+    else if (step === "email") {
+      if (email) {
+        trackEvent("Email Captured", { email_provided: true });
+        // In a real app, you would send this email to a backend or CRM (e.g., Lutheria.n.peters@gmail.com's list)
+        console.log(`Sending email ${email} to Lutheria.n.peters@gmail.com's list`);
+      } else {
+        trackEvent("Email Skipped", { email_provided: false });
+      }
       const matches = calculateMatches(goal!, persona!, priorities);
       setResults(matches);
       setStep("results");
@@ -60,7 +88,8 @@ export default function Quiz() {
   const handleBack = () => {
     if (step === "persona") setStep("goal");
     else if (step === "priorities") setStep("persona");
-    else if (step === "results") setStep("priorities");
+    else if (step === "email") setStep("priorities");
+    else if (step === "results") setStep("email");
   };
 
   const togglePriority = (p: Priority) => {
@@ -75,6 +104,7 @@ export default function Quiz() {
     setGoal(null);
     setPersona(null);
     setPriorities([]);
+    setEmail("");
     setResults(null);
     setStep("goal");
   };
@@ -91,13 +121,14 @@ export default function Quiz() {
           <span className={step === "goal" ? "text-primary" : ""}>1. Goal</span>
           <span className={step === "persona" ? "text-primary" : ""}>2. Role</span>
           <span className={step === "priorities" ? "text-primary" : ""}>3. Priorities</span>
+          <span className={step === "email" ? "text-primary" : ""}>4. Results</span>
         </div>
         <div className="h-2 bg-secondary rounded-full overflow-hidden">
           <motion.div 
             className="h-full bg-primary"
-            initial={{ width: "33%" }}
+            initial={{ width: "25%" }}
             animate={{ 
-              width: step === "goal" ? "33%" : step === "persona" ? "66%" : "100%" 
+              width: step === "goal" ? "25%" : step === "persona" ? "50%" : step === "priorities" ? "75%" : "100%" 
             }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
           />
@@ -228,6 +259,36 @@ export default function Quiz() {
                 </div>
               )}
 
+              {/* Step 4: Email Capture */}
+              {step === "email" && (
+                <div className="space-y-8">
+                  <div className="text-center space-y-2">
+                    <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-full mb-4">
+                      <Mail className="w-8 h-8 text-primary" />
+                    </div>
+                    <h2 className="text-3xl font-serif font-semibold text-foreground">Your matches are ready!</h2>
+                    <p className="text-muted-foreground text-lg max-w-md mx-auto">
+                      Where should we send your personalized AI tool recommendations and Dr. Lu's weekly strategy tips?
+                    </p>
+                  </div>
+                  
+                  <div className="max-w-md mx-auto space-y-4">
+                    <div className="space-y-2">
+                      <Input 
+                        type="email" 
+                        placeholder="Enter your email address" 
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="h-14 text-lg px-4 rounded-xl border-2 focus-visible:ring-primary"
+                      />
+                    </div>
+                    <p className="text-xs text-center text-muted-foreground">
+                      Join Dr. Lutheria Peters' (Dr. Lu) newsletter. No spam, just actionable AI strategies. You can unsubscribe anytime.
+                    </p>
+                  </div>
+                </div>
+              )}
+
             </CardContent>
             
             {/* Navigation Footer */}
@@ -249,7 +310,7 @@ export default function Quiz() {
                 }
                 className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-lg rounded-xl shadow-sm"
               >
-                {step === "priorities" ? "Find My Match" : "Continue"} <ArrowRight className="w-5 h-5 ml-2" />
+                {step === "email" ? (email ? "See My Matches" : "Skip & See Matches") : "Continue"} <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </div>
           </Card>
