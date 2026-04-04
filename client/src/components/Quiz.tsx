@@ -52,6 +52,7 @@ export default function Quiz() {
   const [results, setResults] = useState<{ bestMatch: Tool; alternates: Tool[] } | null>(null);
 
   const subscribeMutation = trpc.email.subscribe.useMutation();
+  const sendResultsMutation = trpc.email.sendResults.useMutation();
 
   // Helper to track events using Umami (if available) or console.log
   const trackEvent = (eventName: string, eventData: Record<string, any>) => {
@@ -76,22 +77,37 @@ export default function Quiz() {
       setStep("email");
     }
     else if (step === "email") {
+      const matches = calculateMatches(goal!, persona!, priorities);
       if (email) {
         trackEvent("Email Captured", { email_provided: true });
         try {
+          // Save email to database
           await subscribeMutation.mutateAsync({
             email,
             goal: goal ?? undefined,
             persona: persona ?? undefined,
           });
-          toast.success("You're on the list! Check your inbox for Dr. Lu's tips.");
+          // Send results email
+          await sendResultsMutation.mutateAsync({
+            toEmail: email,
+            bestMatchName: matches.bestMatch.name,
+            bestMatchDescription: matches.bestMatch.description,
+            bestMatchLearnMoreUrl: matches.bestMatch.learnMoreUrl ?? "https://manus.im",
+            bestMatchVibeCheckUseWhen: matches.bestMatch.vibeCheck.useWhen,
+            bestMatchVibeCheckSkipWhen: matches.bestMatch.vibeCheck.skipWhen,
+            bestMatchBeginnerPrompt: matches.bestMatch.prompts.beginner,
+            alternateNames: matches.alternates.map(t => t.name),
+            goal: goal!,
+            persona: persona!,
+          });
+          toast.success("Results sent! Check your inbox for your personalized AI match.");
         } catch (err) {
-          console.error("Failed to save email:", err);
+          console.error("Failed to send results email:", err);
+          toast.error("Couldn't send email, but your results are ready below!");
         }
       } else {
         trackEvent("Email Skipped", { email_provided: false });
       }
-      const matches = calculateMatches(goal!, persona!, priorities);
       setResults(matches);
       setStep("results");
     }

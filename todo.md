@@ -24,3 +24,7 @@
 - [ ] Fix Tool Library scroll link (broken again)
 - [ ] Fix broken tool logos (all 20 tools)
 - [ ] Make site logo a hyperlink back to homepage
+- [ ] Install Resend email package
+- [ ] Add RESEND_API_KEY secret
+- [ ] Create sendResults email procedure in routers.ts
+- [ ] Update Quiz.tsx to send results via email after quiz completion
